@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portakal Hunter - Free Aim Trainer Website</title>
+    <!-- Custom favicon icon.png -->
+    <link rel="icon" type="image/png" href="icon.png">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Header Navigation -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Parody Logo -->
+            <a href="#" class="logo-container">
+                <span class="logo-text-white">Portakal</span>
+                <span class="logo-text-badge">Hunter</span>
+            </a>
+
+            <!-- Search Bar -->
+            <div class="search-bar-container">
+                <input type="text" placeholder="Search for portakals, aim training, scores..." class="search-input">
+                <button class="search-button">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="header-actions">
+                <a href="#premium" class="btn-premium"><i class="fa-solid fa-crown"></i> Go Premium</a>
+                <a href="#" class="action-link"><i class="fa-solid fa-cloud-arrow-up"></i> Upload</a>
+                <span class="divider">|</span>
+                <a href="#" class="btn-login">Log In</a>
+                <a href="#" class="btn-signup">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <main class="page-container">
+        <!-- Left content: Game + Details + Comments -->
+        <section class="content-left">
+            <!-- Video Player (Game Canvas Wrapper) -->
+            <div class="player-wrapper">
+                <div class="game-container" id="game-container">
+                    <!-- Game Canvas -->
+                    <canvas id="game-canvas" width="850" height="480"></canvas>
+
+                    <!-- Start Overlay -->
+                    <div id="start-overlay" class="overlay">
+                        <div class="thumbnail-bg"></div>
+                        <div class="overlay-content">
+                            <div class="big-play-btn" id="start-btn">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <h2 class="overlay-title">PLAY PORTAKAL HUNTER (1080p)</h2>
+                            <p class="overlay-subtitle">Click to start the ultimate fruit aim training session. 60 FPS.</p>
+                            <div class="game-stats-preview">
+                                <span><i class="fa-solid fa-star text-orange"></i> High Score: <span id="preview-high-score">0</span></span>
+                                <span><i class="fa-solid fa-crosshair"></i> Aimlabs Mode</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Over Overlay -->
+                    <div id="game-over-overlay" class="overlay hidden">
+                        <div class="overlay-content">
+                            <h1 class="game-over-title">GAME OVER</h1>
+                            <p class="game-over-score">Score: <span id="game-over-score-val">0</span></p>
+                            <p class="game-over-accuracy">Accuracy: <span id="game-over-acc-val">0%</span></p>
+                            <p class="new-highscore-msg hidden" id="highscore-badge">
+                                <i class="fa-solid fa-trophy"></i> NEW HIGH SCORE!
+                            </p>
+                            <button class="btn-retry" id="retry-btn">
+                                <i class="fa-solid fa-rotate-left"></i> Play Again
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HUD Overlay (visible when gaming) -->
+                    <div id="hud-overlay" class="hud-container hidden">
+                        <div class="hud-item score-hud">
+                            <span class="hud-label">SCORE</span>
+                            <span id="score-val" class="hud-value">0</span>
+                        </div>
+                        <div class="hud-item accuracy-hud">
+                            <span class="hud-label">ACCURACY</span>
+                            <span id="accuracy-val" class="hud-value">100%</span>
+                        </div>
+                        <div class="hud-item lives-hud">
+                            <span class="hud-label">LIVES</span>
+                            <div id="lives-container" class="hud-value">
+                                <i class="fa-solid fa-heart life-heart"></i>
+                                <i class="fa-solid fa-heart life-heart"></i>
+                                <i class="fa-solid fa-heart life-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Custom fake video progress bar to look like video player controls -->
+                <div class="fake-player-controls">
+                    <button class="control-btn" id="play-pause-btn"><i class="fa-solid fa-play"></i></button>
+                    <div class="fake-progress-bar-container">
+                        <div class="fake-progress-bar">
+                            <div class="fake-progress-fill" id="progress-fill"></div>
+                            <div class="fake-progress-handle"></div>
+                        </div>
+                    </div>
+                    <span class="fake-time">10:00 / 10:00</span>
+                    <button class="control-btn"><i class="fa-solid fa-volume-high"></i></button>
+                    <button class="control-btn"><i class="fa-solid fa-gear"></i></button>
+                    <button class="control-btn" id="fullscreen-btn"><i class="fa-solid fa-expand"></i></button>
+                </div>
+            </div>
+
+            <!-- Video Details Section -->
+            <div class="video-info-container">
+                <h1 class="video-title">HOT ORANGE GETS ABSOLUTELY SMASHED BY EXPERT HUNTER (1080p)</h1>
+                
+                <div class="video-stats-bar">
+                    <div class="left-stats">
+                        <span class="views-count"><i class="fa-solid fa-eye"></i> 6,969,420 views</span>
+                        <span class="upload-date">• May 24, 2026</span>
+                    </div>
+                    <div class="right-actions">
+                        <button class="video-action-btn active"><i class="fa-solid fa-thumbs-up"></i> 99%</button>
+                        <button class="video-action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                        <button class="video-action-btn"><i class="fa-solid fa-folder-plus"></i> Save</button>
+                        <button class="video-action-btn"><i class="fa-solid fa-flag"></i> Flag</button>
+                    </div>
+                </div>
+
+                <div class="uploader-details">
+                    <div class="uploader-avatar">
+                        <i class="fa-solid fa-lemon" style="color: #ffa500; font-size: 24px;"></i>
+                    </div>
+                    <div class="uploader-info">
+                        <a href="#" class="uploader-name">PortakalLover69 <i class="fa-solid fa-circle-check verified-badge"></i></a>
+                        <span class="subscribers">420K Subscribers</span>
+                    </div>
+                    <button class="btn-subscribe">Subscribe</button>
+                </div>
+            </div>
+
+            <!-- Settings Dashboard (Parody of Description box) -->
+            <div class="description-box">
+                <h3 class="desc-heading"><i class="fa-solid fa-sliders"></i> Game Settings & Customization</h3>
+                
+                <div class="settings-grid">
+                    <!-- Sensitivity slider -->
+                    <div class="settings-group">
+                        <label for="sensitivity">Mouse Sensitivity</label>
+                        <div class="range-container">
+                            <input type="range" id="sensitivity" min="0.1" max="5.0" step="0.1" value="1.0">
+                            <span id="sens-val" class="range-val">1.0</span>
+                        </div>
+                        <span class="settings-help">Adjusts the target movement sensitivity of your cursor inside the screen.</span>
+                    </div>
+
+                    <!-- Target speed selector -->
+                    <div class="settings-group">
+                        <label for="game-mode">Game Mode</label>
+                        <select id="game-mode">
+                            <option value="classic">Classic (Standard Spawning)</option>
+                            <option value="speed">Speedrun (Fast Spawn & Shrink)</option>
+                            <option value="precision">Precision (Tiny Targets)</option>
+                        </select>
+                    </div>
+
+                    <!-- Crosshair settings -->
+                    <div class="settings-group">
+                        <label for="crosshair-color">Crosshair Color</label>
+                        <input type="color" id="crosshair-color" value="#ffa500">
+                    </div>
+
+                    <!-- Crosshair thickness -->
+                    <div class="settings-group">
+                        <label for="crosshair-size">Crosshair Size</label>
+                        <div class="range-container">
+                            <input type="range" id="crosshair-size" min="4" max="24" step="1" value="12">
+                            <span id="size-val" class="range-val">12px</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audio-toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="sound-effects" checked>
+                        <span class="slider-round"></span>
+                    </label>
+                    <span class="toggle-label"><i class="fa-solid fa-volume-high"></i> Synthesizer Sound Effects (Web Audio API)</span>
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <div class="comments-section">
+                <h2 class="comments-title">Comments (420)</h2>
+                
+                <div class="add-comment-container">
+                    <div class="comment-avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+                    <div class="comment-input-wrapper">
+                        <input type="text" placeholder="Add a public comment..." class="comment-input">
+                        <div class="comment-input-actions">
+                            <button class="comment-btn-cancel">Cancel</button>
+                            <button class="comment-btn-submit">Comment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comments-list">
+                    <!-- Comment 1 -->
+                    <div class="comment-item">
+                        <div class="comment-avatar"><i class="fa-solid fa-user-ninja"></i></div>
+                        <div class="comment-body">
+                            <div class="comment-header">
+                                <span class="comment-user">Shroud_Clone_69</span>
+                                <span class="comment-time">2 hours ago</span>
+                            </div>
+                            <p class="comment-content">My wife walked in on me and asked why the screen was full of orange splats. I told her I'm warming up for Valorant. She didn't believe me until she saw my 100% accuracy. Legendary parody website!</p>
+                            <div class="comment-footer">
+                                <button class="comment-like"><i class="fa-solid fa-thumbs-up"></i> 1,337</button>
+                                <button class="comment-dislike"><i class="fa-solid fa-thumbs-down"></i></button>
+                                <span class="reply-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comment 2 -->
+                    <div class="comment-item">
+                        <div class="comment-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="comment-body">
+                            <div class="comment-header">
+                                <span class="comment-user">AimlabsEnthusiast</span>
+                                <span class="comment-time">5 hours ago</span>
+                            </div>
+                            <p class="comment-content">The decoy fruits are so baiting. I shot a banana three times in a row out of habit. 3 lives lost. This is actually a great reflex test. Make a gridshot mode next please!</p>
+                            <div class="comment-footer">
+                                <button class="comment-like"><i class="fa-solid fa-thumbs-up"></i> 420</button>
+                                <button class="comment-dislike"><i class="fa-solid fa-thumbs-down"></i></button>
+                                <span class="reply-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comment 3 -->
+                    <div class="comment-item">
+                        <div class="comment-avatar"><i class="fa-solid fa-user-secret"></i></div>
+                        <div class="comment-body">
+                            <div class="comment-header">
+                                <span class="comment-user">VitaminC_Addict</span>
+                                <span class="comment-time">1 day ago</span>
+                            </div>
+                            <p class="comment-content">Portakals are my only weakness. Love the squish sound when you pop them! Synthesized web audio is highly satisfying. Keep it up, PortakalLover69.</p>
+                            <div class="comment-footer">
+                                <button class="comment-like"><i class="fa-solid fa-thumbs-up"></i> 69</button>
+                                <button class="comment-dislike"><i class="fa-solid fa-thumbs-down"></i></button>
+                                <span class="reply-action">Reply</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right content: Sidebar recommendations -->
+        <aside class="sidebar-right">
+            <h3 class="sidebar-heading">Recommended For You</h3>
+            
+            <div class="recommendations-list">
+                <!-- Rec Item 1 -->
+                <div class="rec-item">
+                    <div class="rec-thumb-container">
+                        <canvas class="rec-thumb-canvas" width="168" height="94" id="thumb-gridshot"></canvas>
+                        <span class="rec-duration">3:15</span>
+                    </div>
+                    <div class="rec-details">
+                        <h4 class="rec-title">Gridshot (100k Score Run) - Ultimate Speed Guide</h4>
+                        <span class="rec-author">AimlabsPro <i class="fa-solid fa-circle-check verified-badge"></i></span>
+                        <span class="rec-views">1.2M views • 1 year ago</span>
+                    </div>
+                </div>
+
+                <!-- Rec Item 2 -->
+                <div class="rec-item">
+                    <div class="rec-thumb-container">
+                        <canvas class="rec-thumb-canvas" width="168" height="94" id="thumb-microshot"></canvas>
+                        <span class="rec-duration">5:42</span>
+                    </div>
+                    <div class="rec-details">
+                        <h4 class="rec-title">Microshot (Tiny Target Reflex Training)</h4>
+                        <span class="rec-author">TargetPopper</span>
+                        <span class="rec-views">250K views • 3 months ago</span>
+                    </div>
+                </div>
+
+                <!-- Rec Item 3 -->
+                <div class="rec-item">
+                    <div class="rec-thumb-container">
+                        <canvas class="rec-thumb-canvas" width="168" height="94" id="thumb-tracking"></canvas>
+                        <span class="rec-duration">8:20</span>
+                    </div>
+                    <div class="rec-details">
+                        <h4 class="rec-title">Smooth Tracking (Portakal Follow-Along)</h4>
+                        <span class="rec-author">PortakalLover69 <i class="fa-solid fa-circle-check verified-badge"></i></span>
+                        <span class="rec-views">840K views • 2 weeks ago</span>
+                    </div>
+                </div>
+
+                <!-- Rec Item 4 -->
+                <div class="rec-item">
+                    <div class="rec-thumb-container">
+                        <canvas class="rec-thumb-canvas" width="168" height="94" id="thumb-juicer"></canvas>
+                        <span class="rec-duration">10:00</span>
+                    </div>
+                    <div class="rec-details">
+                        <h4 class="rec-title">THE PORTAKAL JUICER 3000 UNBOXING & TEST</h4>
+                        <span class="rec-author">OrangeJuiceExpert</span>
+                        <span class="rec-views">3.4M views • 2 years ago</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-links">
+            <a href="#">Terms of Service</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Aim Training Guides</a>
+            <a href="#">Juice Recipes</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <p class="footer-copy">© 2026 Portakal Hunter. All rights reserved. Made for aimers who love Vitamin C.</p>
+    </footer>
+
+    <!-- Game Scripts -->
+    <script src="game.js"></script>
+</body>
+</html>
